@@ -25,6 +25,7 @@ export const PERMISSOES_VALIDAS = [
   "veiculos",
   "conferencia",
   "compras",
+  "gestaoContas",
 
   // Funcionalidades
   "movimentacoes.gerenciar",

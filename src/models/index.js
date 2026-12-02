@@ -51,6 +51,9 @@ import Compra from "./Compra.js";
 import CompraItem from "./CompraItem.js";
 import MovimentacaoEstoqueBase from "./MovimentacaoEstoqueBase.js";
 import { sequelize } from "../database/connection.js";
+// Gestão de Contas (financeiro no modelo Bedin Máquinas, separado das entradas das movimentações)
+import { ContaBancaria, ContaFinanceira, LancamentoFinanceiro } from "./GestaoContas.js";
+import { WhatsappAviso, WhatsappConfig, WhatsappDestinatario } from "./GestaoWhatsapp.js";
 
 // AlertaResolvido -> Usuario (quem marcou como resolvido)
 AlertaResolvido.belongsTo(Usuario, { foreignKey: "usuarioId", as: "usuario" });
@@ -297,7 +300,21 @@ CompraItem.belongsTo(Loja, { foreignKey: "lojaId", as: "loja" });
 MovimentacaoEstoqueBase.belongsTo(Produto, { foreignKey: "produtoId", as: "produto" });
 MovimentacaoEstoqueBase.belongsTo(Loja, { foreignKey: "lojaId", as: "loja" });
 
+// Gestão de Contas (sem constraint no banco)
+ContaFinanceira.belongsTo(ContaBancaria, { foreignKey: "contaBancariaId", as: "contaBancaria", constraints: false });
+ContaFinanceira.belongsTo(Usuario, { foreignKey: "criadoPorId", as: "criadoPor", constraints: false });
+LancamentoFinanceiro.belongsTo(ContaBancaria, { foreignKey: "contaBancariaId", as: "contaBancaria", constraints: false });
+LancamentoFinanceiro.belongsTo(Usuario, { foreignKey: "criadoPorId", as: "criadoPor", constraints: false });
+WhatsappAviso.belongsTo(ContaFinanceira, { foreignKey: "contaId", as: "conta", constraints: false });
+WhatsappAviso.belongsTo(WhatsappDestinatario, { foreignKey: "destinatarioId", as: "destinatario", constraints: false });
+
 export {
+  ContaBancaria,
+  ContaFinanceira,
+  LancamentoFinanceiro,
+  WhatsappAviso,
+  WhatsappConfig,
+  WhatsappDestinatario,
   Usuario,
   Loja,
   Maquina,

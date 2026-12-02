@@ -9,3 +9,6 @@ import "../jobs/reinicioRoteiros.js";
 
 // Coleta periódica do status dos leitores Machine Pay
 import "../jobs/machinePayMonitor.js";
+
+// Avisos de vencimento da Gestão de Contas por WhatsApp
+import "../jobs/gestaoWhatsappAvisos.js";

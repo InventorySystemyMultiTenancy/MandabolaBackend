@@ -26,6 +26,7 @@ import dashboardRoutes from "./dashboard.routes.js";
 import listaComprasPendenteRoutes from "./listaComprasPendente.routes.js";
 import compraRoutes from "./compra.routes.js";
 import mandaAiRoutes from "./mandaAi.routes.js";
+import gestaoContasRoutes from "./gestaoContas.routes.js";
 const router = express.Router();
 router.use("/manutencoes", manutencaoRoutes);
 
@@ -58,5 +59,7 @@ router.use("/dashboard", dashboardRoutes);
 router.use("/lista-compras-pendentes", listaComprasPendenteRoutes);
 router.use("/compras", compraRoutes);
 router.use("/mandaai", mandaAiRoutes);
+// Gestão de Contas (contas a pagar/receber, bancos, fluxo de caixa) — separada do Financeiro de entradas
+router.use("/gestao-contas", gestaoContasRoutes);
 
 export default router;
